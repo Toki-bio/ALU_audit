@@ -152,3 +152,55 @@ average of 3.67 (Table 1)."
 **Tang & Liang 2020 does not overlap with the audit.** Six primate genomes, human as GRCh38/hg38 (not T2T), RepeatMasker
 annotation from UCSC taken as given; it defines "master copies" by best-match relations between copies and reports
 "5401 Alu master copies with 99% being from the AluY subfamily".
+
+## I. Third batch fetched by the owner, 2026-12-03 (old subfamily-method papers; read for the aln_combos work)
+
+Context: these were read for a new tool that tabulates combinations of letters at several positions carried by the
+same copies (C:\work\aln_combos; notes in C:\work\SINE_discriminator\consensus_4d_idea.md). DOIs checked in Crossref
+(title, year, volume/pages).
+
+| source | DOI | file in `literature/` | read |
+|---|---|---|---|
+| Jurka J, Milosavljevic A. Reconstruction and analysis of human Alu genes. J Mol Evol 32:105-121, 1991 | 10.1007/bf02515383 | `jurka_1991_jmolevol.pdf` | in full except the appendix sequences (pp. 12-17) |
+| Quentin Y. The Alu family developed through successive waves of fixation closely connected with primate lineage history. J Mol Evol 27:194-202, 1988 | 10.1007/bf02100074 | `quentin_1988_jmolevol.pdf` | in full |
+| Quentin Y. Successive waves of fixation of B1 variants in rodent lineage history. J Mol Evol 28:299-305, 1989 | 10.1007/bf02103425 | `quentin_1989_jmolevol.pdf` | in full |
+| Britten RJ, Baron WF, Stout DB, Davidson EH. Sources and evolution of human Alu repeated sequences. PNAS 85:4770-4774, 1988 | 10.1073/pnas.85.13.4770 | `britten_1988_pnas.pdf` | in full |
+| Faulkner DV, Jurka J. Multiple aligned sequence editor (MASE). Trends Biochem Sci 13:321-322, 1988 | 10.1016/0968-0004(88)90129-6 | `faulkner_1988_tibs.pdf` | in full |
+| Keich U, Pevzner PA. Finding motifs in the twilight zone. Bioinformatics 18:1374, 2002 (source of Price's "biprofiles") | 10.1093/bioinformatics/18.10.1374 | `keich_2002_bioinformatics.pdf` | read by an agent, not yet by me |
+| Cordaux, Hedges, Batzer 2004 (row 18) | 10.1016/j.tig.2004.07.012 | `1-s2.0-S0168952504002124-main.pdf` (second copy fetched as j.tig.2004.07.012.pdf) | in full (2026-12-03); volume/pages confirmed 20:464-467 |
+
+Also now read in full (2026-12-02/03): Jurka & Smith 1988 (row 16), Price 2004 (row 9), Quentin 1992 x2 (rows 23, 24);
+Wacholder 2014 (row 3) pp. 1-4 only.
+
+What each says about linked positions (quotes from the texts):
+- **Jurka & Smith 1988**: diagnostic positions found with MASE's "column-correlation" function, "originally designed to
+  perform automatic searches for compensatory mutations"; one explicit triple: "16 sequences containing simultaneously
+  thymine at position 244 and adenine at position 272 ... 14 of the above 16 sequences contain an extra adenine in
+  position 264"; consensus Fig. 1 marks other subfamilies' bases in capitals (major) and lowercase (minor).
+- **Faulkner & Jurka 1988 (MASE)**: "COLUMN-CORRELATION lists the total number of simultaneous and non-simultaneous base
+  differences between the aligned sequences in any two sequence positions. Each sequence can be compared either to a
+  reference sequence (order independent), or to its nearest neighbor (order dependent). The probability ... is
+  evaluated using the binominal formula." Any two columns can be displayed side by side.
+- **Britten et al. 1988**: "shared differences (SD)" from the consensus; Fig. 2 = diagnostic positions sorted by sharing,
+  copies ordered by divergence, CpG positions below the line "to show the lack of pattern in the sharing of mutations at
+  these hot spots"; "the presence of any one of these nucleotides most often implies that the others of the set will be
+  present"; "Our evidence for subfamily structure is that particular groups of mutations are correlated" (as opposed to
+  slicing a divergence distribution, whose boundaries "would be totally arbitrary"); Fig. 3: non-CpG, non-diagnostic
+  positions mutate independently (pair divergence vs consensus divergence slope 0.52, expected 0.50); CpG decay "~3/4 of
+  the mutations" early, stops at ~33 %.
+- **Quentin 1988**: consensus shown with the first, second and third most frequent base at every position, plus
+  insertions and deletions, when present in more than 10 % of copies (Fig. 2); "only the very frequent base changes
+  (between 10% and 50%) have been considered"; each copy coded as a binary string of these changes (Fig. 3); copies
+  grouped by correspondence analysis + automatic classification; groups = changes shared by >70 % of members (Fig. 5);
+  CpG changes "make little contribution to group discrimination".
+- **Quentin 1989 (mouse B1)**: same method; with all very frequent changes the discrimination was poor, "related to the
+  shortness (135 bp) and the low copy number (51) of B1, but also to the lability of CpG"; "A correspondence analysis on
+  positions that do not occur in a CpG distinguish at least six possible B1 subfamilies".
+- **Jurka & Milosavljevic 1991**: diagnostic position = majority base differs between the two subfamilies of a split;
+  MASC recursive splitting; significance test by prediction: hide the most diagnostic position, assign test copies to a
+  subfamily from all other positions, guess the hidden base; binomial P against always guessing the overall majority
+  (example 50 of 57 vs 37/57, P = 0.0001); separate preliminary (259) and testing (369) sets; diagnostic insertions and
+  deletions kept as extra evidence ("A insert after 264 in ~90 % Sp, >50 % Sq, ~4 % Sx").
+- **Cordaux et al. 2004**: median-joining networks of whole sequence types per subfamily; reticulations
+  ("multidimensional") from CpG homoplasy "disappeared" when CpG sites were excluded; 10-20 % of members are secondary
+  source genes contributing 20-40 % of copies; method ref Bandelt et al. 1999 Mol Biol Evol 16:37.
